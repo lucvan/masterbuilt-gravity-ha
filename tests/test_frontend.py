@@ -2,6 +2,8 @@
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
+import pytest
+
 from homeassistant.components.lovelace import LOVELACE_DATA
 from homeassistant.components.lovelace.resources import (
     ResourceStorageCollection,
@@ -38,10 +40,13 @@ async def test_resource_upgrade_and_repeat(hass):
     assert path.cache_headers is False
 
 
-async def test_new_install(hass):
+@pytest.mark.parametrize("legacy_data", [False, True])
+async def test_new_install(hass, legacy_data):
     resources = ResourceStorageCollection(hass, AsyncMock())
     resources.loaded = True
-    hass.data[LOVELACE_DATA] = SimpleNamespace(resources=resources)
+    hass.data[LOVELACE_DATA] = (
+        {"resources": resources} if legacy_data else SimpleNamespace(resources=resources)
+    )
     hass.http = SimpleNamespace(async_register_static_paths=AsyncMock())
     with patch(
         "custom_components.masterbuilt_gravity.frontend.async_get_integration",
