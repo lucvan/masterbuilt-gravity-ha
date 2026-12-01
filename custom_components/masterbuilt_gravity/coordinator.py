@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import logging
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import TYPE_CHECKING, Any
 
 from homeassistant.config_entries import ConfigEntry
@@ -72,7 +72,7 @@ def _reported_timestamp(doc: dict[str, Any]) -> datetime | None:
         newest = envelope if isinstance(envelope, (int, float)) else None
     if newest is None:
         return None
-    return datetime.fromtimestamp(newest, tz=timezone.utc)
+    return datetime.fromtimestamp(newest, tz=UTC)
 
 
 class MasterbuiltCoordinator(DataUpdateCoordinator[dict[str, dict[str, Any]]]):
@@ -151,14 +151,14 @@ class MasterbuiltCoordinator(DataUpdateCoordinator[dict[str, dict[str, Any]]]):
         reported_at = self.reported_at.get(mac)
         if reported_at is None:
             return False
-        return datetime.now(timezone.utc) - reported_at > self.stale_after
+        return datetime.now(UTC) - reported_at > self.stale_after
 
     def age(self, mac: str) -> float | None:
         """Seconds since the grill last reported, or None if unknown."""
         reported_at = self.reported_at.get(mac)
         if reported_at is None:
             return None
-        return (datetime.now(timezone.utc) - reported_at).total_seconds()
+        return (datetime.now(UTC) - reported_at).total_seconds()
 
     async def _async_discover(self) -> None:
         for dev in await self.api.async_get_devices():

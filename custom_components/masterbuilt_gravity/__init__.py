@@ -22,12 +22,19 @@ from .const import (
     iot_store_key,
 )
 from .coordinator import MasterbuiltCoordinator
+from .frontend import async_setup_frontend
 from .services import async_register_services
 
 READ_PLATFORMS = [Platform.SENSOR, Platform.BINARY_SENSOR]
 CONTROL_PLATFORMS = [*READ_PLATFORMS, Platform.NUMBER]
 
 type MasterbuiltConfigEntry = ConfigEntry[MasterbuiltCoordinator]
+
+
+async def async_setup(hass: HomeAssistant, config: dict) -> bool:
+    """Register the bundled dashboard card once per Home Assistant process."""
+    await async_setup_frontend(hass)
+    return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: MasterbuiltConfigEntry) -> bool:

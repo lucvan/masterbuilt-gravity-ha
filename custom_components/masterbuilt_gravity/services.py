@@ -14,7 +14,7 @@ lands in the database.
 from __future__ import annotations
 
 import logging
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 import voluptuous as vol
@@ -219,7 +219,7 @@ async def _async_get_cook_history(call: ServiceCall) -> ServiceResponse:
             raise ServiceValidationError(f"No cook session with id {session_id}")
 
     start_ts = session.get("start") or 0
-    end_ts = session.get("end") or int(datetime.now(timezone.utc).timestamp())
+    end_ts = session.get("end") or int(datetime.now(UTC).timestamp())
     duration = max(0, end_ts - start_ts)
 
     meta = {
@@ -236,8 +236,8 @@ async def _async_get_cook_history(call: ServiceCall) -> ServiceResponse:
             series, unit, span = await _from_recorder(
                 hass,
                 entities,
-                datetime.fromtimestamp(start_ts, tz=timezone.utc),
-                datetime.fromtimestamp(end_ts, tz=timezone.utc),
+                datetime.fromtimestamp(start_ts, tz=UTC),
+                datetime.fromtimestamp(end_ts, tz=UTC),
                 limit,
             )
             if series and (source == "local" or _covers(span, duration)):
