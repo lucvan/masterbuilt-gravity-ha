@@ -218,6 +218,8 @@ SVC_PASSWORD = base64.b64decode(_SVC_PASS).decode()
 IOT_ATS_ENDPOINT = "a386xm06thrxxr-ats.iot.us-east-2.amazonaws.com"
 # Attach-policy endpoint (unauthenticated); binds the minted cert to the thing's
 # shadow policy. Not present as a literal in the APK — captured from live traffic.
+# HTTPS probed 2026-12-01: port 443 times out; HTTP responds. Keep the
+# working vendor endpoint until TLS is available (HACS review #9971).
 ATTACH_POLICY_URL = (
     "http://masterbuiltaws-production.6k9fbw6cvt.us-west-2.elasticbeanstalk.com/aws/policy"
 )

@@ -104,7 +104,7 @@ What Recorder cannot tell you is where one cook ends and the next begins, so tha
 | `sensor.<grill>_cook_start` | When the current cook began, from the cloud's own session record. Unknown when not cooking. Attributes carry the session `id` and snapshot count |
 | `sensor.<grill>_last_cook` | The previous completed cook, with a decimated series in attributes for charting. Fetched once when a cook ends, not polled |
 
-For a ready-made UI, install the companion **[Masterbuilt Cook Card](https://github.com/lucvan/masterbuilt-cook-card)** — it sizes the live chart to the cook, browses past cooks, and surfaces the staleness warning, with no YAML beyond a device id.
+For a ready-made UI, use the bundled **[Masterbuilt Cook Card](docs/cook-card.md)** (included from v0.9.0) — it sizes the live chart to the cook, browses past cooks, and surfaces the staleness warning, with no YAML beyond a device id. The integration registers the dashboard module automatically in storage mode; YAML resource setup and migration from the separate HACS card are documented in the card guide.
 
 To build your own instead, [`docs/dashboard.md`](docs/dashboard.md) has example configs using the built-in `history-graph` and [apexcharts-card](https://github.com/RomRider/apexcharts-card).
 

@@ -53,3 +53,14 @@ jobs:
       - uses: astral-sh/ruff-action@v3
         with:
           args: check --output-format=github
+
+  card:
+    name: Card checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --check custom_components/masterbuilt_gravity/www/masterbuilt-cook-card.js
+      - run: node tests/render.test.js

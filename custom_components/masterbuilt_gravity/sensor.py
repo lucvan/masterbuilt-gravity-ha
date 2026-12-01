@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass, replace
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from homeassistant.components.sensor import (
@@ -274,7 +274,7 @@ class MasterbuiltCookStartSensor(MasterbuiltEntity, SensorEntity):
         start = (self.coordinator.cook.get(self._mac) or {}).get("start")
         if not start:
             return None
-        return datetime.fromtimestamp(start, tz=timezone.utc)
+        return datetime.fromtimestamp(start, tz=UTC)
 
     @property
     def extra_state_attributes(self) -> dict[str, Any] | None:
@@ -307,7 +307,7 @@ class MasterbuiltLastCookSensor(MasterbuiltEntity, SensorEntity):
         end = (self.coordinator.last_cook.get(self._mac) or {}).get("end")
         if not end:
             return None
-        return datetime.fromtimestamp(end, tz=timezone.utc)
+        return datetime.fromtimestamp(end, tz=UTC)
 
     @property
     def extra_state_attributes(self) -> dict[str, Any] | None:
